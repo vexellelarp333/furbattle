@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фурри-Батл 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🐾 Фурри-Батл 💖</h1>
+      <div class="controls">
+        <span id="round-counter">Раунд: 1</span>
+        <span id="alive-counter" class="badge-alive">Осталось: 4</span>
+        <button id="restart-btn">🔄 Заново</button>
+        <button id="top-btn">🏆 Топ</button>
+      </div>
+    </header>
+
+    <!-- АРЕНА БАТЛА -->
+    <main id="battle-arena" class="arena">
+      <div class="card" id="card-left">
+        <div class="avatar"><img id="img-left" src="" alt=""></div>
+        <h2 id="name-left">Имя 1</h2>
+        <p class="species" id="species-left">Вид</p>
+        <div class="stats-overlay">
+          <div class="percent" id="pct-left">0%</div>
+          <div class="votes" id="votes-left">0 голосов</div>
+        </div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <div class="card" id="card-right">
+        <div class="avatar"><img id="img-right" src="" alt=""></div>
+        <h2 id="name-right">Имя 2</h2>
+        <p class="species" id="species-right">Вид</p>
+        <div class="stats-overlay">
+          <div class="percent" id="pct-right">0%</div>
+          <div class="votes" id="votes-right">0 голосов</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ЭКРАН АБСОЛЮТНОГО ЧЕМПИОНА -->
+    <section id="champion-screen" class="champion-box hidden">
+      <div class="crown-title">👑 АБСОЛЮТНЫЙ ЧЕМПИОН 👑</div>
+      <div class="card winner champion-card">
+        <div class="avatar"><img id="champ-img" src="" alt=""></div>
+        <h2 id="champ-name">Имя чемпиона</h2>
+        <p class="species" id="champ-species">Вид</p>
+        <p class="champ-votes" id="champ-votes">Всего голосов: 0</p>
+      </div>
+      <button id="play-again-btn" class="play-again-btn">🔁 Сыграть новый турнир</button>
+    </section>
+
+    <div class="next-wrap">
+      <button id="next-btn" class="hidden">Следующий раунд ➔</button>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 👇 ТВОИ КАРТОЧКИ ПЕРСОНАЖЕЙ 👇 -->
+    <!-- ========================================================== -->
+    <div id="cards-pool" hidden>
+
+      <!-- Карточка 1 -->
+      <div class="character-template" 
+           data-id="1" 
+           data-name="Puffi" 
+           data-species="Гибрид кота и лисы" 
+           data-votes="10" 
+           data-img="c:\Users\user\Downloads\ccc3b4c103f1a7227327bb9d72efad27.jpg.crdownload">
+      </div>
+
+      <!-- Карточка 2 -->
+      <div class="character-template" 
+           data-id="2" 
+           data-name="Wypher" 
+           data-species="Гибрид кота и собаки" 
+           data-votes="15" 
+           data-img="c:\Users\user\Downloads\images (12).jpg">
+      </div>
+
+      <!-- Карточка 3 -->
+      <div class="character-template" 
+           data-id="3" 
+           data-name="Boykisser" 
+           data-species="Белый кот" 
+           data-votes="12" 
+           data-img="c:\Users\user\Downloads\images (13).jpg">
+      </div>
+
+      <!-- Карточка 4 -->
+      <div class="character-template" 
+           data-id="4" 
+           data-name="Mimi" 
+           data-species="Собака" 
+           data-votes="10" 
+           data-img="c:\Users\user\Downloads\6c8fc259a80b640e40c62694348d4a5d.jpg">
+      </div>
+
+    </div>
+    <!-- ========================================================== -->
+
+    <!-- Окно таблицы лидеров -->
+    <div id="leaderboard-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close" id="close-top">&times;</span>
+        <h2>🏆 Общий рейтинг голосов</h2>
+        <ul id="leaderboard-list"></ul>
+        <button class="reset-btn" id="reset-btn">Сбросить статистику голосов</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

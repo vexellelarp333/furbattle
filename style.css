@@ -1,0 +1,202 @@
+:root {
+  --bg: #fff0f6;
+  --card: #ffffff;
+  --pink-main: #ff4d94;
+  --pink-soft: #ffb3d1;
+  --pink-dark: #c9184a;
+  --text: #590d22;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+  background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app { max-width: 850px; width: 100%; text-align: center; }
+
+header {
+  background: var(--card);
+  padding: 15px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(255, 77, 148, 0.15);
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+h1 { color: var(--pink-main); font-size: 1.5rem; }
+
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.badge-alive {
+  background: var(--bg);
+  border: 1px solid var(--pink-soft);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+button {
+  background: var(--pink-main);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover { background: var(--pink-dark); transform: scale(1.04); }
+
+.arena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 3px solid var(--pink-soft);
+  border-radius: 24px;
+  padding: 20px;
+  width: 320px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.35s ease;
+  box-shadow: 0 10px 25px rgba(255, 77, 148, 0.2);
+}
+
+.card:hover { transform: translateY(-8px); border-color: var(--pink-main); }
+.card.winner { border-color: #ff0a54; box-shadow: 0 0 25px rgba(255, 10, 84, 0.5); transform: scale(1.03); }
+
+/* Анимация вылета проигравшей карточки */
+.card.eliminated {
+  opacity: 0.45;
+  transform: scale(0.92);
+  filter: grayscale(60%);
+}
+
+.avatar {
+  width: 100%;
+  height: 240px;
+  background: var(--bg);
+  border-radius: 16px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.species { color: #a4133c; font-size: 0.9rem; margin-top: 5px; }
+
+.vs-badge {
+  background: var(--pink-main);
+  color: white;
+  font-weight: 900;
+  font-size: 1.3rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(255, 77, 148, 0.4);
+  flex-shrink: 0;
+}
+
+.stats-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 77, 148, 0.88);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.card.voted .stats-overlay { opacity: 1; }
+.percent { font-size: 3rem; font-weight: 900; }
+.votes { font-size: 1.1rem; margin-top: 5px; }
+
+/* Экран победителя */
+.champion-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.crown-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--pink-dark);
+  background: white;
+  padding: 10px 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(255, 77, 148, 0.2);
+}
+
+.champion-card { cursor: default; }
+.champion-card:hover { transform: none; }
+.champ-votes { margin-top: 10px; font-weight: bold; color: var(--pink-main); }
+.play-again-btn { padding: 14px 28px; font-size: 1.1rem; }
+
+.next-wrap { margin-top: 25px; height: 45px; }
+.hidden { display: none !important; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(89, 13, 34, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+}
+
+.close { position: absolute; right: 20px; top: 15px; font-size: 1.6rem; cursor: pointer; }
+#leaderboard-list { list-style: none; margin: 15px 0; text-align: left; max-height: 250px; overflow-y: auto; }
+#leaderboard-list li {
+  padding: 10px;
+  border-bottom: 1px solid var(--pink-soft);
+  display: flex;
+  justify-content: space-between;
+}
+.reset-btn { background: #ffccd5; color: var(--text); width: 100%; }
+
+@media (max-width: 700px) {
+  .arena { flex-direction: column; }
+  .card { width: 100%; max-width: 340px; }
+}
